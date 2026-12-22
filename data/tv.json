@@ -1,0 +1,42 @@
+{
+ "streams": {
+  "nfl": {
+   "name": "NFL Game Pass on DAZN (paid)",
+   "source": "https://www.nfl.com/news/where-to-watch-the-nfl-in-the-uk-and-ireland-in-2026"
+  },
+  "nhl": {
+   "name": "NHL.TV on DAZN (paid)",
+   "source": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
+  }
+ },
+ "games": {
+  "pl|2026-12-26|Aston Villa|Leeds": {
+   "tv": "TNT Sports",
+   "source": "https://www.avfc.co.uk/news/2026/september/10/news-festive-fixtures-confirmed/"
+  },
+  "pl|2026-12-30|Aston Villa|Liverpool": {
+   "tv": "Sky Sports",
+   "source": "https://www.avfc.co.uk/news/2026/september/10/news-festive-fixtures-confirmed/"
+  },
+  "pl|2027-01-02|Bournemouth|Aston Villa": {
+   "tv": "Sky Sports",
+   "source": "https://www.premierleague.com/en/news/4713470/festive-fixtures-confirmed"
+  },
+  "pl|2027-01-05|Everton|Aston Villa": {
+   "tv": "Sky Sports",
+   "source": "https://www.premierleague.com/en/news/4713470/festive-fixtures-confirmed"
+  },
+  "nfl|2026-12-25|Denver Broncos|Buffalo Bills": {
+   "tv": "Netflix",
+   "source": "https://www.givemesport.com/sport-on-tv-uk-christmas/"
+  },
+  "nfl|2026-12-28|Detroit Lions|New York Giants": {
+   "tv": "Sky Sports",
+   "source": "https://www.irishtimes.com/sport/2026/12/21/your-handy-guide-to-sport-on-television-during-the-christmas-period/"
+  },
+  "darts|2027-01-03|World Darts Championship final|None": {
+   "tv": "Sky Sports",
+   "source": "https://www.skysports.com/darts/news/12040/13570429/world-darts-championship-2026-27-dates-confirmed-for-alexandra-palace-with-sunday-final-in-great-hall-for-first-time"
+  }
+ }
+}

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Festive sport fixtures</title>
+<style>
+ :root{--bg:#f6f6f4;--card:#fff;--ink:#17191c;--mute:#62666d;--line:#dcdcd8}
+ @media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1c1e22;--ink:#eceef0;--mute:#a0a5ad;--line:#33363c}}
+ *{box-sizing:border-box}
+ body{margin:0;padding:12px;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+ main{max-width:760px;margin:auto}
+ h1{font-size:1.3rem;margin:4px 0}
+ p{margin:4px 0}.mute{color:var(--mute);font-size:.85rem}
+ button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:9px 12px;text-decoration:none;display:inline-block;cursor:pointer}
+ .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+ .tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ .legend{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+ .grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+ .head{text-align:center;font-size:.75rem;color:var(--mute)}
+ .day{background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:76px;padding:2px;text-align:left;display:flex;flex-direction:column;gap:2px;justify-content:flex-start}
+ .day.out{opacity:.35}.day.today{border:2px solid var(--ink)}
+ .num{font-size:.75rem}
+ .chip{display:block;border-radius:4px;color:#fff;font-size:10px;line-height:1.15;padding:2px 1px;text-align:center;overflow:hidden}
+ .villa{background:#7a003c}.leafs{background:#1f4fbf}.bills{background:#c60c30}
+ .pl{background:#5b2a86}.nfl{background:#1d6b35}.nhl{background:#0b6e75}.darts{background:#9a5200}
+ .key{font-size:.75rem;padding:2px 8px;border-radius:4px;color:#fff}
+ h2{font-size:1rem;margin:18px 0 6px}
+ .game{background:var(--card);border:1px solid var(--line);border-left:6px solid;border-radius:8px;padding:8px 10px;margin-bottom:6px;background-clip:padding-box}
+ .game.villa,.game.leafs,.game.bills,.game.pl,.game.nfl,.game.nhl,.game.darts{background:var(--card);color:var(--ink)}
+ .game.villa{border-left-color:#7a003c}.game.leafs{border-left-color:#1f4fbf}.game.bills{border-left-color:#c60c30}
+ .game.pl{border-left-color:#5b2a86}.game.nfl{border-left-color:#1d6b35}.game.nhl{border-left-color:#0b6e75}.game.darts{border-left-color:#9a5200}
+ .late{font-weight:600;font-size:.85rem}
+ a{color:inherit}
+ .export{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+</style>
+</head>
+<body>
+<main>
+ <h1>Sport: 22 Dec to 5 Jan</h1>
+ <p class="mute">All times UK. Games before 6am show on the evening before. Home team listed first.</p>
+ <p class="mute" id="status">Loading…</p>
+ <div class="tabs">
+  <button id="t-team" aria-pressed="true">My teams</button>
+  <button id="t-why" aria-pressed="false">Must watch</button>
+ </div>
+ <div class="legend" id="legend"></div>
+ <div class="grid" id="grid"></div>
+ <div class="export">
+  <a class="btn" id="dl">Add to calendar (one-off copy)</a>
+  <a class="btn" id="sub">Subscribe (stays updated)</a>
+ </div>
+ <div id="list"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const KEYS = {
+  team: [["villa","Aston Villa"],["leafs","Maple Leafs"],["bills","Bills"]],
+  why:  [["pl","Premier League"],["nfl","NFL"],["nhl","NHL"],["darts","Darts"]]
+};
+const SHORT = {villa:"Villa",leafs:"Leafs",bills:"Bills",pl:"PL",nfl:"NFL",nhl:"NHL",darts:"Darts"};
+let data, view = "team";
+
+// Build elements with textContent so feed text is never treated as HTML.
+function el(tag, cls, text){ const e=document.createElement(tag); if(cls)e.className=cls; if(text)e.textContent=text; return e; }
+const iso = d => d.toISOString().slice(0,10);
+const pretty = s => new Date(s+"T12:00:00Z").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",timeZone:"UTC"});
+const colour = g => view === "team" ? g.team : g.sport;
+
+function link(text, href){ const a=el("a","",text); a.href=href; a.target="_blank"; a.rel="noopener"; return a; }
+
+function card(g){
+  const c = el("div","game "+colour(g));
+  c.append(el("p","", (g.time || "Time TBC") + "  " + g.home + (g.away ? " v " + g.away : "")));
+  if (g.late) c.append(el("p","late","After midnight (" + pretty(iso(new Date(g.start))).split(" ")[0] + " " + g.time + ")"));
+  if (view === "why") c.append(el("p","mute",g.why));
+  const tv = el("p","mute");
+  if (g.tv) tv.append(link(g.tv, g.tvSource));
+  else tv.append("TV channel unconfirmed");
+  if (g.stream) tv.append(" · ", link(g.stream, g.streamSource));
+  c.append(tv);
+  return c;
+}
+
+function render(){
+  const games = data.games.filter(g => g[view]);
+  $("t-team").setAttribute("aria-pressed", view==="team");
+  $("t-why").setAttribute("aria-pressed", view==="why");
+  $("legend").replaceChildren(...KEYS[view].map(([k,n]) => el("span","key "+k,n)));
+  const grid = $("grid"); grid.replaceChildren(...["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>el("div","head",d)));
+  const today = new Date().toLocaleDateString("en-CA",{timeZone:"Europe/London"});
+  for (let d = new Date("2026-12-21T12:00:00Z"); iso(d) <= "2027-01-10"; d.setUTCDate(d.getUTCDate()+1)) {
+    const key = iso(d), inRange = key >= "2026-12-22" && key <= "2027-01-05";
+    const cell = el("button","day"+(inRange?"":" out")+(key===today?" today":""));
+    cell.append(el("span","num", d.getUTCDate() + (d.getUTCDate()===1 || key==="2026-12-21" ? " " + d.toLocaleDateString("en-GB",{month:"short",timeZone:"UTC"}) : "")));
+    for (const g of games.filter(g => g.day === key)) {
+      const chip = el("span","chip "+colour(g), SHORT[colour(g)]);
+      chip.append(document.createElement("br"), (g.time || "TBC") + (g.late ? "*" : ""));
+      cell.append(chip);
+    }
+    cell.onclick = () => document.getElementById("d-"+key)?.scrollIntoView({behavior:"smooth"});
+    grid.append(cell);
+  }
+  const list = $("list");
+  list.replaceChildren(el("p","mute","* = after midnight. Tap a day in the grid to jump to it."));
+  for (const day of [...new Set(games.map(g=>g.day))]) {
+    const h = el("h2","",pretty(day)); h.id = "d-"+day;
+    list.append(h, ...games.filter(g=>g.day===day).map(card));
+  }
+  const file = view === "team" ? "my-teams.ics" : "must-watch.ics";
+  $("dl").href = file;
+  $("sub").href = new URL(file, location.href).href.replace(/^https?:/, "webcal:");
+}
+
+$("t-team").onclick = () => { view="team"; render(); };
+$("t-why").onclick  = () => { view="why";  render(); };
+fetch("fixtures.json",{cache:"no-store"}).then(r=>r.json()).then(j => {
+  data = j;
+  const stale = Object.entries(j.sources).filter(([,s])=>!s.ok).map(([k,s])=>SHORT[k]+" (last good "+(s.updated||"never")+")");
+  $("status").textContent = "Fixtures updated " + j.built + " UK. Tap a channel to see where it was listed." + (stale.length ? " Could not refresh: " + stale.join(", ") : "");
+  render();
+}).catch(() => $("status").textContent = "Could not load fixtures. Try refreshing.");
+</script>
+</body>
+</html>
