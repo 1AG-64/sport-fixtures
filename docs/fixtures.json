@@ -1,17 +1,17 @@
 {
- "built": "Tue 22 Dec, 19:24",
+ "built": "Wed 23 Dec, 06:10",
  "sources": {
   "pl": {
    "ok": true,
-   "updated": "Tue 22 Dec, 19:24"
+   "updated": "Wed 23 Dec, 06:10"
   },
   "nfl": {
    "ok": true,
-   "updated": "Tue 22 Dec, 19:24"
+   "updated": "Wed 23 Dec, 06:10"
   },
   "nhl": {
    "ok": true,
-   "updated": "Tue 22 Dec, 19:24"
+   "updated": "Wed 23 Dec, 06:10"
   }
  },
  "games": [
@@ -158,6 +158,22 @@
    "tvSource": "https://www.irishtimes.com/sport/2026/12/21/your-handy-guide-to-sport-on-television-during-the-christmas-period/",
    "stream": "NFL Game Pass on DAZN (paid)",
    "streamSource": "https://www.nfl.com/news/where-to-watch-the-nfl-in-the-uk-and-ireland-in-2026"
+  },
+  {
+   "id": "nhl-2026020627",
+   "sport": "nhl",
+   "day": "2026-12-29",
+   "time": "00:00",
+   "start": "2026-12-30T00:00:00Z",
+   "late": true,
+   "home": "Ottawa Senators",
+   "away": "Dallas Stars",
+   "team": null,
+   "why": "Two top-eight teams",
+   "tv": null,
+   "tvSource": null,
+   "stream": "NHL.TV on DAZN (paid)",
+   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
   },
   {
    "id": "nhl-2026020636",
