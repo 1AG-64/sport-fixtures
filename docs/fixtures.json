@@ -1,17 +1,17 @@
 {
- "built": "Mon 28 Dec, 22:36",
+ "built": "Tue 29 Dec, 07:18",
  "sources": {
   "pl": {
    "ok": true,
-   "updated": "Mon 28 Dec, 22:36"
+   "updated": "Tue 29 Dec, 07:18"
   },
   "nfl": {
    "ok": true,
-   "updated": "Mon 28 Dec, 22:36"
+   "updated": "Tue 29 Dec, 07:18"
   },
   "nhl": {
    "ok": true,
-   "updated": "Mon 28 Dec, 22:36"
+   "updated": "Tue 29 Dec, 07:18"
   }
  },
  "games": [
@@ -142,22 +142,6 @@
    "tvSource": null,
    "stream": "NHL.TV on DAZN (paid)",
    "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
-  },
-  {
-   "id": "nfl-401873155",
-   "sport": "nfl",
-   "day": "2026-12-28",
-   "time": "01:15",
-   "start": "2026-12-29T01:15:00Z",
-   "late": true,
-   "home": "Detroit Lions",
-   "away": "New York Giants",
-   "team": null,
-   "why": "Two winning teams",
-   "tv": "Sky Sports",
-   "tvSource": "https://www.irishtimes.com/sport/2026/12/21/your-handy-guide-to-sport-on-television-during-the-christmas-period/",
-   "stream": "NFL Game Pass on DAZN (paid)",
-   "streamSource": "https://www.nfl.com/news/where-to-watch-the-nfl-in-the-uk-and-ireland-in-2026"
   },
   {
    "id": "nhl-2026020636",
