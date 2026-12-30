@@ -1,17 +1,17 @@
 {
- "built": "Tue 29 Dec, 20:04",
+ "built": "Wed 30 Dec, 06:42",
  "sources": {
   "pl": {
    "ok": true,
-   "updated": "Tue 29 Dec, 20:04"
+   "updated": "Wed 30 Dec, 06:42"
   },
   "nfl": {
-   "ok": false,
-   "updated": "Tue 29 Dec, 07:18"
+   "ok": true,
+   "updated": "Wed 30 Dec, 06:42"
   },
   "nhl": {
    "ok": true,
-   "updated": "Tue 29 Dec, 20:04"
+   "updated": "Wed 30 Dec, 06:42"
   }
  },
  "games": [
