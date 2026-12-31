@@ -1,17 +1,17 @@
 {
- "built": "Wed 30 Dec, 19:39",
+ "built": "Thu 31 Dec, 06:39",
  "sources": {
   "pl": {
    "ok": true,
-   "updated": "Wed 30 Dec, 19:39"
+   "updated": "Thu 31 Dec, 06:39"
   },
   "nfl": {
    "ok": true,
-   "updated": "Wed 30 Dec, 19:39"
+   "updated": "Thu 31 Dec, 06:39"
   },
   "nhl": {
    "ok": true,
-   "updated": "Wed 30 Dec, 19:39"
+   "updated": "Thu 31 Dec, 06:39"
   }
  },
  "games": [
@@ -89,7 +89,7 @@
    "home": "Aston Villa",
    "away": "Leeds",
    "team": "villa",
-   "why": "Both in the top six",
+   "why": null,
    "tv": "TNT Sports",
    "tvSource": "https://www.avfc.co.uk/news/2026/september/10/news-festive-fixtures-confirmed/",
    "stream": null,
@@ -169,7 +169,7 @@
    "home": "Aston Villa",
    "away": "Liverpool",
    "team": "villa",
-   "why": "Both in the top six",
+   "why": null,
    "tv": "Sky Sports",
    "tvSource": "https://www.avfc.co.uk/news/2026/september/10/news-festive-fixtures-confirmed/",
    "stream": null,
@@ -366,6 +366,22 @@
    "tvSource": null,
    "stream": "NHL.TV on DAZN (paid)",
    "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
+  },
+  {
+   "id": "pl-2645385",
+   "sport": "pl",
+   "day": "2027-01-05",
+   "time": "19:30",
+   "start": "2027-01-05T19:30:00Z",
+   "late": false,
+   "home": "Arsenal",
+   "away": "Brentford",
+   "team": null,
+   "why": "Both in the top six",
+   "tv": null,
+   "tvSource": null,
+   "stream": null,
+   "streamSource": null
   },
   {
    "id": "pl-2645388",
