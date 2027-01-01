@@ -1,17 +1,17 @@
 {
- "built": "Thu 31 Dec, 19:56",
+ "built": "Fri 01 Jan, 07:06",
  "sources": {
   "pl": {
    "ok": true,
-   "updated": "Thu 31 Dec, 19:56"
+   "updated": "Fri 01 Jan, 07:06"
   },
   "nfl": {
    "ok": true,
-   "updated": "Thu 31 Dec, 19:56"
+   "updated": "Fri 01 Jan, 07:06"
   },
   "nhl": {
    "ok": true,
-   "updated": "Thu 31 Dec, 19:56"
+   "updated": "Fri 01 Jan, 07:06"
   }
  },
  "games": [
@@ -128,14 +128,14 @@
    "streamSource": "https://www.nfl.com/news/where-to-watch-the-nfl-in-the-uk-and-ireland-in-2026"
   },
   {
-   "id": "nhl-2026020619",
+   "id": "nhl-2026020621",
    "sport": "nhl",
    "day": "2026-12-28",
-   "time": "19:00",
-   "start": "2026-12-28T19:00:00Z",
-   "late": false,
-   "home": "Minnesota Wild",
-   "away": "Vegas Golden Knights",
+   "time": "00:00",
+   "start": "2026-12-29T00:00:00Z",
+   "late": true,
+   "home": "Florida Panthers",
+   "away": "Nashville Predators",
    "team": null,
    "why": "Two top-eight teams",
    "tv": null,
@@ -208,6 +208,22 @@
    "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
   },
   {
+   "id": "nhl-2026020650",
+   "sport": "nhl",
+   "day": "2027-01-01",
+   "time": "19:00",
+   "start": "2027-01-01T19:00:00Z",
+   "late": false,
+   "home": "Nashville Predators",
+   "away": "Florida Panthers",
+   "team": null,
+   "why": "Two top-eight teams",
+   "tv": null,
+   "tvSource": null,
+   "stream": "NHL.TV on DAZN (paid)",
+   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
+  },
+  {
    "id": "pl-2645375",
    "sport": "pl",
    "day": "2027-01-02",
@@ -224,6 +240,22 @@
    "streamSource": null
   },
   {
+   "id": "nhl-2026020659",
+   "sport": "nhl",
+   "day": "2027-01-02",
+   "time": "00:00",
+   "start": "2027-01-03T00:00:00Z",
+   "late": true,
+   "home": "Carolina Hurricanes",
+   "away": "Nashville Predators",
+   "team": null,
+   "why": "Two top-eight teams",
+   "tv": null,
+   "tvSource": null,
+   "stream": "NHL.TV on DAZN (paid)",
+   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
+  },
+  {
    "id": "nhl-2026020663",
    "sport": "nhl",
    "day": "2027-01-02",
@@ -234,22 +266,6 @@
    "away": "Toronto Maple Leafs",
    "team": "leafs",
    "why": null,
-   "tv": null,
-   "tvSource": null,
-   "stream": "NHL.TV on DAZN (paid)",
-   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
-  },
-  {
-   "id": "nhl-2026020667",
-   "sport": "nhl",
-   "day": "2027-01-02",
-   "time": "03:00",
-   "start": "2027-01-03T03:00:00Z",
-   "late": true,
-   "home": "Vegas Golden Knights",
-   "away": "Colorado Avalanche",
-   "team": null,
-   "why": "Two top-eight teams",
    "tv": null,
    "tvSource": null,
    "stream": "NHL.TV on DAZN (paid)",
@@ -352,22 +368,6 @@
    "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
   },
   {
-   "id": "nhl-2026020678",
-   "sport": "nhl",
-   "day": "2027-01-04",
-   "time": "02:00",
-   "start": "2027-01-05T02:00:00Z",
-   "late": true,
-   "home": "Colorado Avalanche",
-   "away": "Vegas Golden Knights",
-   "team": null,
-   "why": "Two top-eight teams",
-   "tv": null,
-   "tvSource": null,
-   "stream": "NHL.TV on DAZN (paid)",
-   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
-  },
-  {
    "id": "pl-2645385",
    "sport": "pl",
    "day": "2027-01-05",
@@ -398,6 +398,22 @@
    "tvSource": "https://www.premierleague.com/en/news/4713470/festive-fixtures-confirmed",
    "stream": null,
    "streamSource": null
+  },
+  {
+   "id": "nhl-2026020684",
+   "sport": "nhl",
+   "day": "2027-01-05",
+   "time": "00:30",
+   "start": "2027-01-06T00:30:00Z",
+   "late": true,
+   "home": "Nashville Predators",
+   "away": "Edmonton Oilers",
+   "team": null,
+   "why": "Two top-eight teams",
+   "tv": null,
+   "tvSource": null,
+   "stream": "NHL.TV on DAZN (paid)",
+   "streamSource": "https://www.advanced-television.com/2026/09/24/premier-sports-extends-nhl-rights-in-uk/"
   }
  ]
 }
